@@ -1,5 +1,5 @@
-ARG NODE_IMAGE_VERSION="22.23.4-alpine"
-ARG PNPM_VERSION="12.3.4"
+ARG NODE_IMAGE_VERSION="22.24.0-alpine"
+ARG PNPM_VERSION="12.29.0"
 # Keep in sync with the prisma/@prisma/* versions in package.json
 ARG PRISMA_VERSION="7.10.0"
 
@@ -62,6 +62,7 @@ RUN adduser --system --uid 1001 nextjs
 # vulnerable packages vendored inside the npm CLI are not shipped in the final
 # image. pnpm is the only package manager needed at build and runtime.
 RUN set -x \
+    && apk upgrade --no-cache \
     && apk add --no-cache curl libc6-compat \
     && npm install -g pnpm@${PNPM_VERSION} \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
